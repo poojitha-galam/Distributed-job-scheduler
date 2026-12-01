@@ -13,7 +13,7 @@ In Phase 4, we extended the Distributed Job Scheduler to support full Queue mana
    - Added full CRUD support under `/api/v1/queues`.
    - Included real-time computed statistics (`queued`, `claimed`, `running`, `completed`, `failed`) per queue.
    - Added queue pause/resume controls (`/queues/{id}/pause` and `/queues/{id}/resume`).
-   - Extended job and schedule creation APIs to accept a `queue_name` string.
+   - Extended job and schedule creation APIs to accept a `queue_name` string.                                                                                   
 
 3. **Concurrency and Priority Core Engine Updates**
    - Restructured the critical `claim_next_job` atomic query inside the worker.
