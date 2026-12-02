@@ -91,7 +91,7 @@ Key REST endpoints (Interactive Swagger docs available at `http://localhost:8000
 The system relies on the following key environment variables (configured automatically in `docker-compose.yml` for local dev):
 
 - `DATABASE_URL`: PostgreSQL connection string
-- `REDIS_URL`: Redis connection string
+- `REDIS_URL`: Redis connection string                              
 - `GROQ_API_KEY`: Required for AI failure analysis features
 
 ## Future Improvements
