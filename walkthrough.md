@@ -27,7 +27,7 @@ In Phase 4, we extended the Distributed Job Scheduler to support full Queue mana
    - Updated the primary Job Submission form with a dropdown to select which queue handles the job.
 
 ## Verification Results
-
+                                                                                                                                        
 We wrote and executed `verify_phase4.py` simulating 5 specific test cases and regression conditions over active docker containers:
 
 - **Test 1:** Submitting 6 heavy jobs to a queue with limit=2 confirmed the engine correctly restricts active running jobs simultaneously across 3 background workers.
