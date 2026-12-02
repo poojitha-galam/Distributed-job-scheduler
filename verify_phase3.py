@@ -1,5 +1,5 @@
 """
-verify_phase3.py -- Complete Phase 3 verification suite (7 tests)
+verify_phase3.py -- Complete Phase 3 verification suite (7 tests)             
 Plus Phase 2 DLQ regression check.
 
 Tests:
