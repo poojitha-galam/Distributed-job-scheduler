@@ -22,7 +22,7 @@ me_res = requests.get(f"{BASE_URL}/auth/me", headers=headers)
 project_id = me_res.json()["projects"][0]["id"]
 
 # Get queues
-queues = requests.get(f"{BASE_URL}/queues/?project_id={project_id}", headers=headers).json()
+queues = requests.get(f"{BASE_URL}/queues/?project_id={project_id}", headers=headers).json() 
 queue_name = queues["items"][0]["name"] if "items" in queues else queues[0]["name"]
 
 # Post job
