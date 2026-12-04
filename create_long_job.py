@@ -9,9 +9,8 @@ if login_res.status_code != 200:
     # try registering
     reg_res = requests.post(f"{BASE_URL}/auth/register", json={"email": "test_user_id@example.com", "password": "password123", "name": "Test User", "organization_name": "Test Org"})
     login_res = requests.post(f"{BASE_URL}/auth/login", json={"email": "test_user_id@example.com", "password": "password123"})
-
 if login_res.status_code != 200:
-    print(login_res.json())
+    print(login_res.json())                      
     exit(1)
 
 token = login_res.json()["access_token"]
