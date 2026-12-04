@@ -1,37 +1,14 @@
-"""
-verify_phase3.py -- Complete Phase 3 verification suite (7 tests)             
-Plus Phase 2 DLQ regression check.
-
-Tests:
-  1. Delayed/Scheduled Job waits, then completes
-  2. Recurring schedule creates an execution via scheduler service
-  3. Recurring creates multiple executions over time
-  4. No duplicate executions (unique constraint)
-  5. Pause stops a schedule from producing executions
-  6. Resume restarts a paused schedule
-  7. Retry interaction -- failed scheduled job retries correctly,
-     scheduler does not produce a spurious extra execution
-
-  DLQ Regression: fail_times=10, max_attempts=3 -> lands in DLQ
-"""
-
 import requests
 import time
 import sys
 from datetime import datetime, timezone, timedelta
-
 API = "http://localhost:8000/api/v1"
-
 PASS_COUNT = 0
 FAIL_COUNT = 0
-
-
 def header(title):
     print(f"\n{'='*64}")
     print(f"  {title}")
     print(f"{'='*64}")
-
-
 def check(label, condition, detail=""):
     global PASS_COUNT, FAIL_COUNT
     if condition:
@@ -42,14 +19,9 @@ def check(label, condition, detail=""):
         print(f"  [FAIL] {label}")
         if detail:
             print(f"         {detail}")
-
-
 def get_job(job_id):
     return requests.get(f"{API}/jobs/{job_id}").json()
-
-
 def wait_for_status(job_id, target, timeout=30, poll=2):
-    """Poll a job until it reaches target status or timeout."""
     deadline = time.time() + timeout
     while time.time() < deadline:
         j = get_job(job_id)
@@ -57,25 +29,16 @@ def wait_for_status(job_id, target, timeout=30, poll=2):
             return j
         time.sleep(poll)
     return get_job(job_id)
-
-
 def get_jobs_for_schedule(schedule_id):
     """Return all jobs that belong to a given schedule_id."""
     all_jobs = requests.get(f"{API}/jobs").json()
     return [j for j in all_jobs if j.get("schedule_id") == schedule_id]
-
-
 def cleanup_schedule(schedule_id):
     """Delete a schedule (best-effort)."""
     try:
         requests.delete(f"{API}/schedules/{schedule_id}")
     except Exception:
         pass
-
-
-# ─────────────────────────────────────────────────────────────────
-# Test 1: Delayed/Scheduled Job
-# ─────────────────────────────────────────────────────────────────
 def test_1_delayed_job():
     header("Test 1: Delayed/Scheduled Job")
 
@@ -92,8 +55,6 @@ def test_1_delayed_job():
 
     check("Job starts QUEUED", job["status"] == "QUEUED")
     check("scheduled_at is set", job["scheduled_at"] is not None)
-
-    # After 3s it should still be QUEUED (not picked up early)
     time.sleep(3)
     j = get_job(job_id)
     check("Still QUEUED after 3s (before scheduled_at)",
@@ -105,15 +66,8 @@ def test_1_delayed_job():
     check("COMPLETED after scheduled_at passes",
           j["status"] == "COMPLETED",
           f"got {j['status']}")
-
-
-# ─────────────────────────────────────────────────────────────────
-# Test 2: Recurring schedule creates a single execution
-# ─────────────────────────────────────────────────────────────────
 def test_2_recurring_creates_execution():
     header("Test 2: Recurring schedule creates execution")
-
-    # Use a cron that fires every minute
     res = requests.post(f"{API}/schedules", json={
         "name": "test-recurring-t2",
         "payload": {"type": "recurring-test"},
@@ -126,8 +80,6 @@ def test_2_recurring_creates_execution():
 
     check("Schedule is enabled", sch["enabled"] is True)
     check("next_run_at is set", sch["next_run_at"] is not None)
-
-    # Wait until the first execution fires
     print("  Waiting up to 75s for first execution...")
     deadline = time.time() + 75
     found = False
