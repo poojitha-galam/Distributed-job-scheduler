@@ -11,7 +11,7 @@ Tests:
 """
 
 import requests
-import time    
+import time                                                                                                  
 import sys
 from datetime import datetime, timezone, timedelta
 
@@ -32,13 +32,13 @@ def check(label, condition, detail=""):
     if condition:
         PASS_COUNT += 1
         print(f"  [PASS] {label}")
-    else:
+    else:                                  
         FAIL_COUNT += 1
         print(f"  [FAIL] {label}")
         if detail:
             print(f"         {detail}")
 
-
+                                   
 def get_job(job_id):
     return requests.get(f"{API}/jobs/{job_id}").json()
 
