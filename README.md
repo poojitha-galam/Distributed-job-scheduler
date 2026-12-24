@@ -7,8 +7,8 @@ The **Distributed Job Scheduler** is a robust, scalable system designed to handl
 - **Multi-Tenant Architecture:** Secure isolation of projects and queues with Role-Based Access Control (RBAC).
 - **Scheduled & Delayed Jobs:** Schedule tasks for future execution or delay processing effortlessly.
 - **Idempotency Guarantees:** Ensures jobs are processed exactly once, even during network retries.
-- **Batch Processing:** Group multiple jobs together for efficient, synchronized execution.
-- **AI Diagnostics:** Automatically analyzes failing jobs using Groq LLMs to provide actionable debugging insights.
+- **Batch Processing:** Group multiple jobs together for efficient, synchronized execution.                                                                                       
+- **AI Diagnostics:** Automatically analyzes failing jobs using Groq LLMs to provide actionable debugging insights.                                             
 - **Real-Time Dashboard:** A responsive Next.js dashboard with live updates and metrics.
 - **Dead Letter Queue (DLQ):** Automatically catches and stores permanently failed jobs for manual review.
 
