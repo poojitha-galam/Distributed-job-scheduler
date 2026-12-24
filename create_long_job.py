@@ -2,7 +2,7 @@ import requests
 import time
       
 BASE_URL = "http://localhost:8000/api/v1"
-
+                                         
 # Login
 login_res = requests.post(f"{BASE_URL}/auth/login", json={"email": "test_user_id@example.com", "password": "password123"})
 if login_res.status_code != 200:
